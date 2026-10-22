@@ -1,0 +1,26 @@
+# Default deny: only journal infrastructure and reviewed documentation belong here.
+*
+!.gitignore
+!README.md
+!CONTRIBUTING.md
+!docs/
+!docs/*.md
+!updates/
+!updates/*.md
+!drafts/
+!drafts/*.md
+!queue/
+!queue/.gitkeep
+!queue/*.md
+!evidence/
+!evidence/README.md
+!scripts/
+!scripts/publish_updates.py
+!tests/
+!tests/test_publish_updates.py
+!.github/
+!.github/workflows/
+!.github/workflows/*.yml
+
+# Do not force-add model checkpoints, optimizer states, training code, raw logs,
+# credentials or datasets. Inference artifacts will get an explicit release manifest.

@@ -1,0 +1,57 @@
+name: Journal
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Placeholder 20:00 Dubai. Publishing remains gated off until explicitly enabled.
+    - cron: '0 16 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name != 'schedule' || vars.JOURNAL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # checkout v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -v
+      - run: python3 -B scripts/publish_updates.py
+
+  publish:
+    needs: validate
+    if: >-
+      vars.JOURNAL_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - run: python3 -B scripts/publish_updates.py --apply
+      - name: Commit prepared entries only
+        run: |
+          git add -- updates queue
+          if git diff --cached --quiet; then
+            echo "No due entries; nothing to publish."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish prepared journal entries'
+          git push origin HEAD:main
