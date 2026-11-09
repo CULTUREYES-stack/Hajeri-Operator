@@ -1,26 +1,30 @@
 # Hajeri Operator
 
-**An Arabic–English language model by Mohamed Al Hajeri, an independent builder in Abu Dhabi.**
+**العربية أولاً:** Operator عائلة نماذج عربية وإنجليزية أعمل على تطويرها من الإمارات، مع تدريب مستمر ومراحل جديدة قيد الإعداد.
 
-This repository records Operator's development through dated updates, evaluation evidence and versioned instructions for running the model. The intended release is open weights. Training methodology is not included.
+**English:** Operator is an Arabic–English model family developed by Mohamed Al Hajeri in the UAE. Training continues, and new stages are being prepared.
 
-> **Private preparation — not a public release.** Model packaging, licensing and independent reproduction instructions are still being finalized. The results below are a draft transcription of supplied evaluation output, not a reproduction by this repository.
+> **حالة التطوير:** التدريب مستمر. الأوزان الحالية لقطات مرحلية؛ وأي أوزان ناتجة عن تدريب لاحق ستُقيّم وتُنشر كإصدار مستقل.
+>
+> **Development status:** Training is ongoing. Current weights are intermediate snapshots; any weights from later training will be evaluated and released as a separate version.
 
-## Current checkpoint
+This private repository keeps the development journal, evaluation caveats and release notes. Model weights and access settings are managed on Hugging Face.
 
-| Item | Status |
-|---|---|
-| Checkpoint | U15600 |
-| Architecture | Approximately 1.136B parameters; dense decoder |
-| Languages of focus | Arabic and English |
-| Model stage | Base checkpoint; further training planned |
-| Training-token total | Pending reconciliation of counters across restarts |
-| User inference kit | Being finalized and tested |
-| Public weights and license | Release decision pending |
+## نماذج Operator | The Operator family
+
+- [Operator-1B](https://huggingface.co/CULUREYES-stack/Operator-1B) — Arabic and English.
+- [Operator-4B](https://huggingface.co/CULUREYES-stack/Operator-4B) — Arabic and English; conversational ability.
+- [Operator-4B GGUF](https://huggingface.co/CULUREYES-stack/Operator-4B-GGUF) — currently private while the next training decision is evaluated.
+
+Model-card access may be gated. Check each Hugging Face page for its current access and license terms.
+
+## Current work
+
+Training and evaluation continue. A capability-focused training stage is being prepared as a separate candidate. The GGUF artifact is being held private until that work is assessed; no new weights or capability results are claimed here.
 
 ## Evaluation snapshot
 
-Reported U15600 results, zero-shot. These runs used the `hajeri_operator` adapter. Different task metrics are kept separate; there is no combined leaderboard score.
+The following author-reported results are from an early 1.136B checkpoint and are included as a historical baseline. They are zero-shot accuracy percentages from separate tasks; they are not combined into a single score.
 
 | Task | Accuracy | Normalized accuracy | Reported batch size |
 |---|---:|---:|---:|
@@ -37,19 +41,17 @@ Reported U15600 results, zero-shot. These runs used the `hajeri_operator` adapte
 | PIQA | 62.51% | 62.30% | 32 |
 | SciQ | 79.60% | 73.00% | 32 |
 
-Read the [evidence status](evidence/README.md) before interpreting or comparing these numbers. The ArabicMMLU option-count audit gives an overall random-choice baseline of approximately 29.3%. The inspected SciQ prompt includes supporting context. These results do not establish superiority over another model or training method.
+Read [evidence status](evidence/README.md) before interpreting or comparing these figures. The source output and evaluation setup have not yet been archived here for independent reproduction. The ArabicMMLU option-count audit gives an overall random-choice baseline of approximately 29.3%; the inspected SciQ prompt included supporting context. These results do not establish superiority over another model or training method.
 
-## Follow and reproduce the work
+## Follow the work
 
-- [Development journal](updates/README.md): dated changes, findings and corrections.
-- [Run your own tests](docs/run-your-own-tests.md): release instructions being prepared.
-- [Evidence and corrections](evidence/README.md): what supports each result and what is still missing.
-- [Contribution guide](CONTRIBUTING.md): report reproducible observations, including failures.
+- [Development journal](updates/README.md) — dated milestones and observations.
+- [Evidence status](evidence/README.md) — what is recorded, provisional or missing.
+- [Run your own tests](docs/run-your-own-tests.md) — reproducibility instructions.
+- [Contributing](CONTRIBUTING.md) — report reproducible observations, including failures.
 
-Each final kit will be identified by a release version and file hashes. An older result will keep its original kit and settings rather than silently inherit newer ones.
+The journal records milestones without promising a future score. Evaluation numbers remain tied to their checkpoint, prompt format and settings.
 
-## Collaboration and support
+## Credits and contact
 
-The project welcomes reproducible evaluations, Arabic-language testing and conversations about compute sponsorship. Contact Mohamed through this repository's issues when the project opens. Funding milestones and deliverables will be stated before any sponsorship proposal; no future score is promised.
-
-Repository visibility, model licensing and the first public announcement require Mohamed's explicit release decision. There is no license grant for weights or code in this preparation repository yet.
+This is an independent project by Mohamed Al Hajeri. The work has been supported by [AWS Cloud](https://aws.amazon.com/) credits and [NVIDIA Inception](https://www.nvidia.com/en-us/startups/). Reproducible evaluations, Arabic-language testing and conversations about compute support are welcome through repository issues when the repository opens.
